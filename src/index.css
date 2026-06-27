@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply font-sans text-copy bg-vr-cream antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3, h4 {
+    margin: 0;
+  }
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  a {
+    @apply text-vr-blue-700 no-underline;
+  }
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+  button {
+    font-family: inherit;
+  }
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(58,185,125,0.45);
+    border-radius: 12px;
+  }
+  ::selection {
+    @apply bg-vr-green-100 text-vr-navy;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .transition-reveal {
+    transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accessibility toolbar — user-selectable text size */
+body.a11y-text-larger  { font-size: 19px; }
+body.a11y-text-largest { font-size: 21px; }
+
+/* Accessibility toolbar — high-contrast mode.
+   Strategy: lift body text to true black, force borders to black, eliminate
+   text opacity on dark sections so white-on-dark stays solid white.
+   Decorative gradients and tints are left as-is since they don't carry meaning. */
+html.high-contrast body {
+  background: #ffffff;
+  color: #000000;
+}
+html.high-contrast .text-muted,
+html.high-contrast .text-subtle,
+html.high-contrast .text-copy {
+  color: #000000 !important;
+}
+html.high-contrast .border-vr-border,
+html.high-contrast .border-vr-border-strong {
+  border-color: #000000 !important;
+}
+/* Eliminate the white/opacity utilities used on dark navy sections (Helpers, FinalCTA, Footer) */
+html.high-contrast .bg-vr-navy *,
+html.high-contrast .bg-vr-blue-900 *,
+html.high-contrast [style*="linear-gradient"] * {
+  opacity: 1 !important;
+}
+html.high-contrast a:focus-visible,
+html.high-contrast button:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Skip-to-content link — visible on focus only */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 200;
+  background: #08162A;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.18s ease;
+}
+.skip-link:focus {
+  top: 16px;
+}
